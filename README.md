@@ -1,9 +1,16 @@
 # Mateo Cafferata Pardina
 
-I'm an independent research engineer based in Córdoba (Argentina), Italy
-and the United States. I study **mechanistic interpretability, recursive self-improvement (RSI) and formal
-verification**. I train Lean 4 provers and test which internal signals
-shape a model's decisions.
+I work remotely as an **AI Solutions Engineer at Delcon USA** on a contract
+that began in July 2026. I build and maintain AI integrations for OpenChair,
+which helps blood banks recruit and engage donors. My team needs to trace
+model decisions, preserve data integrity and keep the platform running
+while changes go through validation.
+
+In my independent research, I study **mechanistic interpretability,
+recursive self-improvement (RSI) and formal verification**. I train Lean 4
+provers and test which internal signals shape a model's decisions.
+
+I work from Córdoba, Argentina, and also live in Italy and the United States.
 
 [Research and consulting](https://mateo627.github.io) /
 [LinkedIn](https://www.linkedin.com/in/mateo-cafferata) /
@@ -52,6 +59,10 @@ latent prediction remains unresolved.
 
 Engineering in Innovation and Development, Universidad Siglo 21 (2025).
 Dual US and EU citizen.
+
+In April 2026, I presented a paper at UCEMA on employability and advanced
+AI. I compared how exposed different economies are to AI depending on
+how much they rely on cognitive, physical or hybrid work.
 
 I [advise engineering teams](https://mateo627.github.io/#advisory) on
 agent reliability, evaluation design and inference performance. My systems
