@@ -1,128 +1,85 @@
 # Mateo Cafferata Pardina
 
-I work remotely as an **AI Solutions Engineer at Delcon USA** on a contract
-that began in July 2026. I build and maintain AI integrations for OpenChair,
-which helps blood banks recruit and engage donors. My team needs to trace
-model decisions, preserve data integrity and keep the platform running
-while changes go through validation.
+I build verification-first AI and backend systems in Python, TypeScript and PostgreSQL. I am currently based in Cordoba, Argentina, hold dual US and EU citizenship (no US sponsorship required), and am relocating full-time to the United States for engineering roles starting January 19, 2027.
 
-In my independent research, I study **mechanistic interpretability,
-recursive self-improvement (RSI) and formal verification**. I train Lean 4
-provers and test which internal signals shape a model's decisions.
+[Website and live experiment](https://mateocaff.com) |
+[CV (PDF)](https://mateocaff.com/Mateo-Cafferata-CV-en.pdf) |
+[LinkedIn](https://www.linkedin.com/in/mateo-cafferata) |
+[Email](mailto:mateocafferata4@gmail.com)
 
-I work from Córdoba, Argentina, and also live in Italy and the United States.
+## Experience
 
-[Research and consulting](https://mateo627.github.io) /
-[LinkedIn](https://www.linkedin.com/in/mateo-cafferata) /
-[Email me](mailto:mateocafferata4@gmail.com)
+- **AI Solutions Engineer, Delcon USA** (Remote contract, July 6 to December 2, 2026): Worked with a small product and engineering team on OpenChair, supporting regulated blood-banking donor recruitment and engagement. Built and maintained production AI integrations focused on traceable releases, data integrity and uptime.
+- **AI Strategist, Eguia Marcas y Patentes** (Cordoba, January to June 2026): Automated trademark monitoring on internal infrastructure and benchmarked automated search rankings against professional human searches. Automated electronic invoicing, bank reconciliation and a searchable pipeline of 260+ prospective clients from daily public filings.
+- **Operations and Market Research Intern, Goodies S.A.** (Cordoba, July to December 2024): Led warehouse reporting digitization and built a Power BI operational dashboard adopted daily and weekly by three managers; tracked cross-retailer pricing and assortment.
+- **Process Improvement Intern, Centro de Iniciativa Urbana** (Cordoba, March to June 2024): Mapped cross-team workflows, wrote SOPs and training guides, and automated recurring operational reports in Python.
+- **Independent AI Research and Systems Engineering** (2026 to present): Single-B200 Lean 4 post-training and verifier forensics, causal activation-patching experiments, and 29 standalone clean-room repositories for evaluation integrity, fault recovery, PostgreSQL concurrency and outside-context guardrails.
 
-## What does a model use to make a decision?
+## Selected research findings (with explicit experimental bounds)
 
-In a synthetic world, a gate controls movement. A nearby lamp has no
-effect. I could decode both signals from all 15 small JEPA models.
-Swapping the gate activation changed the movement prediction in
-**9,600 of 9,600** trials. For the lamp, the count was **0 of 9,600**.
-Random perturbations of the same magnitude changed it 21.5% of the time
-on average. The trials reuse states and donors.
+### What does a model read vs what does it use?
+In a 5-tile synthetic grid, a gate controls movement while a nearby lamp has no effect. Both signals were linearly decodable across all 15 small JEPA models. Swapping the gate activation changed movement predictions in **9,600 of 9,600** trials; swapping the lamp changed **0 of 9,600**; equal-magnitude random perturbations changed **21.5%** on average. Trials reuse states and donors in a synthetic environment.
 
-[Try the gate experiment](https://mateo627.github.io/#experiment) /
-[Inspect the interventions](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur-jepa/2026-12-14/reports/JEPA-Gate-Study.html#L33-L68) /
-[Download the lab](https://github.com/mateo627/ai-research-pretraining-datasets/raw/refs/heads/main/research/recur-jepa/2026-12-14/packages/JEPA-Gate-Lab.zip)
+[Try the gate experiment](https://mateocaff.com/#experiment) |
+[Inspect the interventions](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur-jepa/2026-12-14/reports/JEPA-Gate-Study.html#L33-L68) |
+[Download the lab (ZIP)](https://github.com/mateo627/ai-research-pretraining-datasets/raw/refs/heads/main/research/recur-jepa/2026-12-14/packages/JEPA-Gate-Lab.zip)
 
-## Did the prover solve new problems?
+### Did the Lean 4 prover learn new proofs?
+I trained [F01, a Qwen2.5-1.5B Lean 4 prover](https://github.com/mateo627/ai-research-pretraining-datasets), on one NVIDIA B200 (CPT, 1.337B-token SFT and three rounds of expert iteration across 197,448 verified candidates). On 244 miniF2F-v2s problems, solves in up to 4 attempts rose from **2 to 45** (40/45 `mathd_*`, 0 Olympiad), and first-attempt solves rose from **27 to 35** between EI1 and EI3 (with 7 of 9 new first-attempt wins already solved by earlier EI1 sampling). Forensic post-mortems isolated a `by_elab` verifier escape in an experimental checker, 334.58x oversampling, a BF16 cross-entropy summation deadband, and led me to withhold a recurrent improvement claim (`p = 0.1094` NS, plus a `top_k` sampler confounder).
 
-I trained [F01, a Qwen2.5-1.5B Lean prover](https://github.com/mateo627/ai-research-pretraining-datasets),
-on one NVIDIA B200. Between expert iteration rounds EI1 and EI3,
-first-attempt solves rose from **27 to 35** on 244 miniF2F-v2s problems.
-With up to four attempts, solves rose from **40 to 45**.
-
-EI3 gained nine first-attempt solves and lost one. EI1 had already solved
-seven of those nine by sampling. Whether updating the teacher accelerates
-learning remains open. I proposed comparing updated and frozen teachers
-at the same compute budget.
-
-[Recompute the results](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/RECUR_RSI_FEEDBACK.md#L42-L88) /
+[Recompute the results](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/RECUR_RSI_FEEDBACK.md#L42-L88) |
 [Read the training and verification report](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/EXPERIMENTS_REPORT.md)
 
-## When should a prover choose a branch?
+### When should a prover stop early?
+In `RJ-03B/C`, Lean checked 3,744 generated proofs (two per statement). On 384 paired synthetic cases, a recurrent model picked the shorter proof 144 times at step 16 and 384 times with early stopping. A fixed rule and a value-only model also reached 384, leaving the contribution of latent prediction unresolved.
 
-In RECUR-JEPA, Lean checked 3,744 generated proofs, two per statement.
-On 384 paired examples, a recurrent model picked the shorter proof
-144 times at step 16 and all 384 times with early stopping. A fixed
-rule and a value-only model also reached 384. The contribution of
-latent prediction remains unresolved.
-
-[Run RJ-03B and RJ-03C](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/recur_jepa/rj03bc/README.md) /
+[Run RJ-03B and RJ-03C](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/recur_jepa/rj03bc/README.md) |
 [Compare the controls](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur-jepa/2026-12-14/records/RJ03BC-REPORT.md#L8-L28)
 
-## Background
+## Education, talks and writing
 
-Engineering in Innovation and Development, Universidad Siglo 21 (2025).
-Dual US and EU citizen.
+- **Engineering in Innovation and Development**, Universidad Empresarial Siglo 21, Argentina (completed July 28, 2025; 64 passed subjects).
+- **Data Engineering training**, ICARO and Universidad Nacional de Cordoba (2025).
+- **Conference paper presentation, UCEMA (April 2026):** [El desplazamiento laboral por AGI](https://ucema.edu.ar/evento/desplazamiento-laboral-por-agi), comparing AI exposure across economies with different mixes of cognitive, physical and hybrid work.
+- **Technical review:** [Comparison of Google DeepMind's From AGI to ASI (v1 vs v3)](./research/deepmind-from-agi-to-asi-2606-12683v3-brief.md) with four falsifiable tests for 2027 to 2029.
+- **Languages:** Native Spanish and advanced English (Cambridge C1 Advanced, 2019).
 
-In April 2026, I presented a paper at UCEMA on employability and advanced
-AI. I compared how exposed different economies are to AI depending on
-how much they rely on cognitive, physical or hybrid work.
+## Open-source repositories (30 public code repos)
 
-I [advise engineering teams](https://mateo627.github.io/#advisory) on
-agent reliability, evaluation design and inference performance. My systems
-work includes TensorRT speech inference, compiler testing and tracking
-down an 88.6 GB memory failure in Node.js.
-
-I also wrote [a technical review of Google DeepMind's From AGI to ASI](./research/deepmind-from-agi-to-asi-2606-12683v3-brief.md)
-with four predictions to test over 2027–2029.
-
-## Open-source engineering
-
-<details>
-<summary>Agent evaluation and reliability</summary>
-
-- [Coding agent reliability](https://github.com/mateo627/coding-agent-reliability-bench) compares pass rates and mutation checks across 12 simulated coding tasks.
-- [Agent failure recovery](https://github.com/mateo627/agent-failure-recovery-bench) tests retries, checkpoints and compensation under 24 simulated faults.
-- [Engineering telemetry](https://github.com/mateo627/ai-engineering-telemetry-study) measures how rework changes conclusions in a synthetic study.
-- [Evaluation verifier](https://github.com/mateo627/anti-goodhart-eval-verifier) checks whether deliberately weakening tests changes what they catch.
-- [Differential oracle](https://github.com/mateo627/differential-oracle-bench) reduces disagreements to small counterexamples.
-
-</details>
+### Flagship verification, fault-recovery and database repositories
+- [ai-research-pretraining-datasets](https://github.com/mateo627/ai-research-pretraining-datasets): Single-B200 Lean 4 training pipeline, audit report and 15-model JEPA causal-swap records.
+- [coding-agent-reliability-bench](https://github.com/mateo627/coding-agent-reliability-bench): Compares pass rates (`102/180` tie) against mutation-checked verification (`16` vs `57`) across simulated coding policies.
+- [agent-failure-recovery-bench](https://github.com/mateo627/agent-failure-recovery-bench): Compares checkpoint retries (`31/120`) vs verify-before-act recovery (`120/120`) across 24 simulated tool faults.
+- [deterministic-mcp-guardrails](https://github.com/mateo627/deterministic-mcp-guardrails): Outside-context SQL/JS checks, quiet-hours enforcement and HMAC-SHA256 approvals.
+- [agent-taint-gate](https://github.com/mateo627/agent-taint-gate): Monotonic taint tracking across tool boundaries to stop indirect prompt injection.
+- [pg-lockstep](https://github.com/mateo627/pg-lockstep): Reproduces concurrent PostgreSQL transaction schedules via lock-wait barriers without sleeps.
 
 <details>
-<summary>Agent security and developer tools</summary>
+<summary>All 24 additional clean-room repositories</summary>
 
-- [Agent taint gate](https://github.com/mateo627/agent-taint-gate) tracks untrusted input across tool calls.
-- [MCP guardrails](https://github.com/mateo627/deterministic-mcp-guardrails) enforce approvals outside the model.
-- [Cross-model review](https://github.com/mateo627/cross-model-adversarial-review) separates implementation and review across model families.
-- [Pinned fetch](https://github.com/mateo627/ssrf-pinned-fetch) checks network destinations on each redirect.
-- [Host audit kit](https://github.com/mateo627/agent-host-audit-kit) tests agent isolation and telemetry privacy.
-- [CI tripwires](https://github.com/mateo627/tripwire-ci-baseline) check build dependencies and workflow changes.
-- [Harness doctor](https://github.com/mateo627/agent-harness-doctor) validates agent configurations across operating systems.
-- [Gmail MCP bridge](https://github.com/mateo627/gmail-mcp-safe-bridge) restricts outbound actions.
-- [Fallback hooks](https://github.com/mateo627/claude-model-fallback-hooks) detect silent model changes.
-- [Memory logger](https://github.com/mateo627/node-mem-logger) records Windows memory pressure.
-
-</details>
-
-<details>
-<summary>PostgreSQL and concurrency</summary>
-
-- [SQL lexer](https://github.com/mateo627/scanl-ts) splits statements and decodes literals.
-- [Client guard](https://github.com/mateo627/pg-held-client-guard) handles connection and lock loss.
-- [PostgreSQL lockstep](https://github.com/mateo627/pg-lockstep) reproduces transaction schedules without sleeps.
-- [Authorization under lock](https://github.com/mateo627/authz-under-lock) rechecks permissions within a transaction.
-- [Grant linter](https://github.com/mateo627/pg-grant-lint) flags risky database permissions.
-- [Migration replay](https://github.com/mateo627/pg-history-replay) reconstructs function changes across migrations.
-
-</details>
-
-<details>
-<summary>Git, workers and release tooling</summary>
-
-- [Merge queue](https://github.com/mateo627/mergetree-queue) previews conflicts without modifying the source repository.
-- [Object cache](https://github.com/mateo627/oidcache) reuses lint results across commits.
-- [Git batch](https://github.com/mateo627/gitbatch) reads objects through a persistent process.
-- [Warm slots](https://github.com/mateo627/warmslot) lease test environments to parallel workers.
-- [Seapack](https://github.com/mateo627/seapack) bundles and supervises single-binary applications.
-- [Graphile lifecycle](https://github.com/mateo627/graphile-lifecycle) recovers interrupted jobs.
-- [SQS redrive](https://github.com/mateo627/sqs-safe-redrive) replays dead-letter queues with cancellation and dry runs.
-- [PDF proof](https://github.com/mateo627/pdf-proof) checks publication invariants against deliberately damaged PDFs.
+- [anti-goodhart-eval-verifier](https://github.com/mateo627/anti-goodhart-eval-verifier): Injects 27 defects into sample code to verify test suite sensitivity.
+- [ai-engineering-telemetry-study](https://github.com/mateo627/ai-engineering-telemetry-study): Measures how rework shifts workflow conclusions across 300 synthetic tasks.
+- [differential-oracle-bench](https://github.com/mateo627/differential-oracle-bench): Shrinks differential discrepancies into minimal counterexamples.
+- [cross-model-adversarial-review](https://github.com/mateo627/cross-model-adversarial-review): Separates implementation and review across model families on pinned revisions.
+- [ssrf-pinned-fetch](https://github.com/mateo627/ssrf-pinned-fetch): Pins each HTTP connection to a verified IP across redirects.
+- [agent-host-audit-kit](https://github.com/mateo627/agent-host-audit-kit): Checks seven areas of agent host isolation and telemetry privacy.
+- [tripwire-ci-baseline](https://github.com/mateo627/tripwire-ci-baseline): Scans GitHub Actions workflows for exposed secrets and build-tool changes.
+- [agent-harness-doctor](https://github.com/mateo627/agent-harness-doctor): Validates and repairs agent configurations across OSes with rollback.
+- [gmail-mcp-safe-bridge](https://github.com/mateo627/gmail-mcp-safe-bridge): Restricts 11 sensitive outbound Gmail MCP operations in safe mode.
+- [claude-model-fallback-hooks](https://github.com/mateo627/claude-model-fallback-hooks): Detects silent model switches in large JSONL agent logs.
+- [node-mem-logger](https://github.com/mateo627/node-mem-logger): Tracks Windows commit memory to diagnose off-heap growth in Node.js.
+- [scanl-ts](https://github.com/mateo627/scanl-ts): Linear-pass PostgreSQL statement splitter preserving dollar-quoted strings and function bodies.
+- [pg-held-client-guard](https://github.com/mateo627/pg-held-client-guard): Handles dropped PostgreSQL connections (verified across 1,000 simulated kills) without crashing Node.
+- [authz-under-lock](https://github.com/mateo627/authz-under-lock): Rechecks permissions inside row-locked transactions to prevent stale authorization.
+- [pg-grant-lint](https://github.com/mateo627/pg-grant-lint): Flags risky PostgreSQL grants and row-level security policies before migration.
+- [pg-history-replay](https://github.com/mateo627/pg-history-replay): Replays migrations in order to reconstruct function configuration drift.
+- [mergetree-queue](https://github.com/mateo627/mergetree-queue): Predicts Git merge conflicts without writing to the repository.
+- [oidcache](https://github.com/mateo627/oidcache): Caches static analysis results by Git blob OID across commits.
+- [gitbatch](https://github.com/mateo627/gitbatch): Reads Git objects through a persistent batch pipe.
+- [warmslot](https://github.com/mateo627/warmslot): Leases verified test environments exclusively to parallel workers.
+- [seapack](https://github.com/mateo627/seapack): Packages single-binary apps and verifies extracted files before launch.
+- [graphile-lifecycle](https://github.com/mateo627/graphile-lifecycle): Coordinates worker shutdown and recovers interrupted jobs across 16 workers.
+- [sqs-safe-redrive](https://github.com/mateo627/sqs-safe-redrive): Replays dead-letter queues with deadlines across 5,000 fault-injected messages.
+- [pdf-proof](https://github.com/mateo627/pdf-proof): Verifies 12 publication invariants against deliberately altered PDFs.
 
 </details>
