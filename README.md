@@ -18,11 +18,11 @@ I build verification-first AI and backend systems in Python, TypeScript and Post
 ## Selected research findings (with explicit experimental bounds)
 
 ### What does a model read vs what does it use?
-In a 5-tile synthetic grid, a gate controls movement while a nearby lamp has no effect. Both signals were linearly decodable across all 15 small JEPA models. Swapping the gate activation changed movement predictions in **9,600 of 9,600** trials; swapping the lamp changed **0 of 9,600**; equal-magnitude random perturbations changed **21.5%** on average. Trials reuse states and donors in a synthetic environment.
+In a 5-tile synthetic grid, a gate controls movement while a nearby lamp has no effect. Both signals were linearly decodable across all 15 small RECUR models. Swapping the gate activation changed movement predictions in **9,600 of 9,600** trials; swapping the lamp changed **0 of 9,600**; equal-magnitude random perturbations changed **21.5%** on average. Trials reuse states and donors in a synthetic environment.
 
 [Try the gate experiment](https://mateocaff.com/#experiment) |
-[Inspect the interventions](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur-jepa/2026-12-14/reports/JEPA-Gate-Study.html#L33-L68) |
-[Download the lab (ZIP)](https://github.com/mateo627/ai-research-pretraining-datasets/raw/refs/heads/main/research/recur-jepa/2026-12-14/packages/JEPA-Gate-Lab.zip)
+[Inspect the interventions](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur/2026-12-14/reports/RECUR-Gate-Study.html#L33-L68) |
+[Download the lab (ZIP)](https://github.com/mateo627/ai-research-pretraining-datasets/raw/refs/heads/main/research/recur/2026-12-14/packages/RECUR-Gate-Lab.zip)
 
 ### Did the Lean 4 prover learn new proofs?
 I trained [F01, a Qwen2.5-1.5B Lean 4 prover](https://github.com/mateo627/ai-research-pretraining-datasets), on one NVIDIA B200 (CPT, 1.337B-token SFT and three rounds of expert iteration across 197,448 verified candidates). On 244 miniF2F-v2s problems, solves in up to 4 attempts rose from **2 to 45** (40/45 `mathd_*`, 0 Olympiad), and first-attempt solves rose from **27 to 35** between EI1 and EI3 (with 7 of 9 new first-attempt wins already solved by earlier EI1 sampling). Forensic post-mortems isolated a `by_elab` verifier escape in an experimental checker, 334.58x oversampling, a BF16 cross-entropy summation deadband, and led me to withhold a recurrent improvement claim (`p = 0.1094` NS, plus a `top_k` sampler confounder).
@@ -33,8 +33,8 @@ I trained [F01, a Qwen2.5-1.5B Lean 4 prover](https://github.com/mateo627/ai-res
 ### When should a prover stop early?
 In `RJ-03B/C`, Lean checked 3,744 generated proofs (two per statement). On 384 paired synthetic cases, a recurrent model picked the shorter proof 144 times at step 16 and 384 times with early stopping. A fixed rule and a value-only model also reached 384, leaving the contribution of latent prediction unresolved.
 
-[Run RJ-03B and RJ-03C](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/recur_jepa/rj03bc/README.md) |
-[Compare the controls](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur-jepa/2026-12-14/records/RJ03BC-REPORT.md#L8-L28)
+[Run RJ-03B and RJ-03C](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/recur/rj03bc/README.md) |
+[Compare the controls](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur/2026-12-14/records/RJ03BC-REPORT.md#L8-L28)
 
 ## Education, talks and writing
 
@@ -47,7 +47,7 @@ In `RJ-03B/C`, Lean checked 3,744 generated proofs (two per statement). On 384 p
 ## Open-source repositories (30 public code repos)
 
 ### Flagship verification, fault-recovery and database repositories
-- [ai-research-pretraining-datasets](https://github.com/mateo627/ai-research-pretraining-datasets): Single-B200 Lean 4 training pipeline, audit report and 15-model JEPA causal-swap records.
+- [ai-research-pretraining-datasets](https://github.com/mateo627/ai-research-pretraining-datasets): Single-B200 Lean 4 training pipeline, audit report and 15-model RECUR causal-swap records.
 - [coding-agent-reliability-bench](https://github.com/mateo627/coding-agent-reliability-bench): Compares pass rates (`102/180` tie) against mutation-checked verification (`16` vs `57`) across simulated coding policies.
 - [agent-failure-recovery-bench](https://github.com/mateo627/agent-failure-recovery-bench): Compares checkpoint retries (`31/120`) vs verify-before-act recovery (`120/120`) across 24 simulated tool faults.
 - [deterministic-mcp-guardrails](https://github.com/mateo627/deterministic-mcp-guardrails): Outside-context SQL/JS checks, quiet-hours enforcement and HMAC-SHA256 approvals.
