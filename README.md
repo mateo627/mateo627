@@ -6,6 +6,14 @@ I’m based in Córdoba, Argentina, and relocating to the United States for full
 
 [Portfolio](https://mateocaff.com/) &nbsp; / &nbsp; [CV (PDF)](https://mateocaff.com/Mateo-Cafferata-CV-en.pdf) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/mateo-cafferata) &nbsp; / &nbsp; [Email](mailto:mateocafferata4@gmail.com)
 
+## Try three experiments
+
+| Try it in your browser | What I found |
+|---|---|
+| [Swap a signal](https://mateocaff.com/#experiment) | The model could read both the gate and the lamp. Only the gate changed its decision. |
+| [Compare Lean proofs](https://mateocaff.com/notes/results.html) | With up to four attempts, two loops solved 51 of 244 problems and four loops solved 47. The deeper run gained two problems and lost six. |
+| [Test an agent’s code](https://mateocaff.com/notes/weak-test.html) | Two simulated policies passed 102 of 180 trials each. Only 16 and 57 passed the stricter checks. |
+
 [![In a five-tile model, the gate swap changed 9,600 of 9,600 movement predictions. The lamp swap changed none. Open the interactive experiment.](./research/gate.svg)](https://mateocaff.com/#experiment)
 
 ## What can a model read, and what does it use?
@@ -30,7 +38,7 @@ Across training, the four-attempt count rose from **2 to 45**. Of the 45, 40 wer
 
 I also found a `by_elab` verifier escape in an experimental checker, 334.58× oversampling and a BF16 cross-entropy summation deadband. I withheld the recurrent improvement claim because the sampling settings differed and the comparison was inconclusive (`p = 0.1094`).
 
-[Recompute the table](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/RECUR_RSI_FEEDBACK.md#L42-L88) &nbsp; / &nbsp; [Read the training and verification report](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/EXPERIMENTS_REPORT.md)
+[Check all nine runs offline](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/LEAN_EVALUATION.md) &nbsp; / &nbsp; [Download the evaluation](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0) &nbsp; / &nbsp; [Read the training and verification report](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/EXPERIMENTS_REPORT.md)
 
 ## When should a prover stop?
 
@@ -43,8 +51,8 @@ Lean checked 3,744 generated proofs for RJ-03B/C, two per statement. The task wa
 [Search all 30 projects](https://mateocaff.com/#open-source)
 
 - [ai-research-pretraining-datasets](https://github.com/mateo627/ai-research-pretraining-datasets) — Single-B200 Lean 4 training pipeline, audit report and 15-model RECUR causal-swap records.
-- [coding-agent-reliability-bench](https://github.com/mateo627/coding-agent-reliability-bench) — Compares pass rates (`102/180` tie) against mutation-checked verification (`16` vs `57`) across simulated coding policies.
-- [agent-failure-recovery-bench](https://github.com/mateo627/agent-failure-recovery-bench) — Compares checkpoint retries (`31/120`) vs verify-before-act recovery (`120/120`) across 24 simulated tool faults.
+- [coding-agent-reliability-bench](https://github.com/mateo627/coding-agent-reliability-bench) — [Find three bugs in binary search](https://mateocaff.com/notes/weak-test.html) and see how a passing test can miss a broken implementation.
+- [agent-failure-recovery-bench](https://github.com/mateo627/agent-failure-recovery-bench) — [Replay a checkout timeout](https://mateocaff.com/notes/checkout.html). Both policies recovered in 120/120 simulations with server duplicate protection. Without it, retries with the same key recovered in 31/120 and checking first in 120/120.
 - [deterministic-mcp-guardrails](https://github.com/mateo627/deterministic-mcp-guardrails) — Outside-context SQL/JS checks, quiet-hours enforcement and HMAC-SHA256 approvals.
 - [agent-taint-gate](https://github.com/mateo627/agent-taint-gate) — Monotonic taint tracking across tool boundaries to stop indirect prompt injection.
 - [pg-lockstep](https://github.com/mateo627/pg-lockstep) — Reproduces concurrent PostgreSQL transaction schedules via lock-wait barriers without sleeps.
