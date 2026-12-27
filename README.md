@@ -6,15 +6,20 @@ I’m based in Córdoba, Argentina, and relocating to the United States for full
 
 [Portfolio](https://mateocaff.com/) &nbsp; / &nbsp; [CV (PDF)](https://mateocaff.com/Mateo-Cafferata-CV-en.pdf) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/mateo-cafferata) &nbsp; / &nbsp; [Email](mailto:mateocafferata4@gmail.com)
 
-## Try three experiments
+## Try my work
 
-| Try it in your browser | What I found |
+| Browser demo | What changes |
 |---|---|
-| [Swap a signal](https://mateocaff.com/#experiment) | The model could read both the gate and the lamp. Only the gate changed its decision. |
-| [Compare Lean proofs](https://mateocaff.com/notes/four-loops.html) | Four loops led on the first try, 37 to 36. With up to four attempts, two loops won 51 to 47. [Reproduce the comparison](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/FOUR_LOOPS.md). |
-| [Test an agent’s code](https://mateocaff.com/notes/weak-test.html) | Two simulated policies passed 102 of 180 trials each. Only 16 and 57 passed the stricter checks. |
+| [Count two page views](https://mateocaff.com/notes/counter.html) | Both transactions commit. Moving the lock to the read changes the final count from 1 to 2. |
+| [Compare Lean proofs](https://mateocaff.com/notes/four-loops.html) | Four loops led 37 to 36 on the first try. With up to four attempts, two loops led 51 to 47. [Reproduce it](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/FOUR_LOOPS.md). |
+| [Swap a model signal](https://mateocaff.com/#experiment) | The model could read the gate and the lamp. Only the gate changed its decision. |
+| [Test an agent’s code](https://mateocaff.com/notes/weak-test.html) | Two policies each passed 102 of 180 simulated trials. Stricter checks accepted 16 and 57. |
+| [Retry a payment](https://mateocaff.com/notes/checkout.html) | With duplicate protection both policies recovered in 120/120 simulations. Without it, retries recovered in 31/120 and checking first in 120/120. |
 
 [![In a five-tile model, the gate swap changed 9,600 of 9,600 movement predictions. The lamp swap changed none. Open the interactive experiment.](./research/gate.svg)](https://mateocaff.com/#experiment)
+
+<details>
+<summary>Research findings and limitations from the gate, Lean 4 and early stopping experiments</summary>
 
 ## What can a model read, and what does it use?
 
@@ -46,16 +51,18 @@ Lean checked 3,744 generated proofs for RJ-03B/C, two per statement. The task wa
 
 [Explore the earlier loop audit](https://mateocaff.com/notes/loops.html) &nbsp; / &nbsp; [Run RJ-03B and RJ-03C](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/recur/rj03bc/README.md) &nbsp; / &nbsp; [Compare the controls](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur/2026-12-14/records/RJ03BC-REPORT.md#L8-L28)
 
+</details>
+
 ## Open-source work
 
 [Search all 30 projects](https://mateocaff.com/#open-source)
 
+- [pg-lockstep](https://github.com/mateo627/pg-lockstep) — [Step through a lost update](https://mateocaff.com/notes/counter.html) or [try both schedules in PostgreSQL](https://github.com/mateo627/pg-lockstep/blob/main/docs/counter.md).
 - [ai-research-pretraining-datasets](https://github.com/mateo627/ai-research-pretraining-datasets) — Single-B200 Lean 4 training pipeline, audit report and 15-model RECUR causal-swap records.
-- [coding-agent-reliability-bench](https://github.com/mateo627/coding-agent-reliability-bench) — [Find three bugs in binary search](https://mateocaff.com/notes/weak-test.html) and see how a passing test can miss a broken implementation.
-- [agent-failure-recovery-bench](https://github.com/mateo627/agent-failure-recovery-bench) — [Replay a checkout timeout](https://mateocaff.com/notes/checkout.html). Both policies recovered in 120/120 simulations with server duplicate protection. Without it, retries with the same key recovered in 31/120 and checking first in 120/120.
+- [coding-agent-reliability-bench](https://github.com/mateo627/coding-agent-reliability-bench) — Measures which bugs survive a passing test suite.
+- [agent-failure-recovery-bench](https://github.com/mateo627/agent-failure-recovery-bench) — Replays payment faults and tracks duplicate charges and recovery costs.
 - [deterministic-mcp-guardrails](https://github.com/mateo627/deterministic-mcp-guardrails) — Outside-context SQL/JS checks, quiet-hours enforcement and HMAC-SHA256 approvals.
 - [agent-taint-gate](https://github.com/mateo627/agent-taint-gate) — Monotonic taint tracking across tool boundaries to stop indirect prompt injection.
-- [pg-lockstep](https://github.com/mateo627/pg-lockstep) — Reproduces concurrent PostgreSQL transaction schedules via lock-wait barriers without sleeps.
 
 <details>
 <summary>Browse 24 more repositories</summary>
@@ -89,23 +96,21 @@ Lean checked 3,744 generated proofs for RJ-03B/C, two per statement. The task wa
 
 ## Experience
 
-**Independent AI research and systems engineering**  
-2026 to present
+**Independent AI research and systems engineering** · 2026 to present
 
-I work on single-B200 Lean 4 post-training, verifier audits and causal activation experiments. I also maintain 29 standalone clean-room repositories covering evaluation integrity, fault recovery, PostgreSQL concurrency and agent controls.
+I train and audit Lean 4 provers and maintain 29 other projects on evaluation, fault recovery, PostgreSQL concurrency and agent controls.
 
-**AI Solutions Engineer at Delcon USA**  
-Remote contract, July 6 to December 2, 2026
+**AI Solutions Engineer at Delcon USA** · Remote contract, July 6 to December 2, 2026
 
-I worked with the OpenChair team on donor recruitment and engagement in regulated blood banking. I built and maintained production AI integrations with traceable releases, data integrity checks and a focus on uptime.
+I built and maintained production AI integrations for donor recruitment and engagement on the OpenChair team. My work covered traceable releases, data integrity checks and uptime in regulated blood banking.
+
+<details>
+<summary>Earlier roles at Eguia, Goodies and Centro de Iniciativa Urbana</summary>
 
 **AI Strategist at Eguia Marcas y Patentes**  
 Córdoba, January to June 2026
 
 I automated trademark monitoring on internal infrastructure and compared search rankings with professional searches. I also automated electronic invoicing, bank reconciliation and a searchable pipeline of over 260 prospective clients from daily public filings.
-
-<details>
-<summary>Earlier roles in operations and process improvement</summary>
 
 **Operations and Market Research Intern at Goodies S.A.**  
 Córdoba, July to December 2024
@@ -119,9 +124,12 @@ I mapped workflows across teams, wrote operating procedures and training guides,
 
 </details>
 
-## Education, talks and writing
+<details>
+<summary>Education, talks, writing and languages</summary>
 
 - I completed **Engineering in Innovation and Development** at Universidad Empresarial Siglo 21 in Argentina on July 28, 2025, with 64 subjects passed. I also trained in data engineering at ICARO and Universidad Nacional de Córdoba in 2025.
 - In April 2026, I presented [El desplazamiento laboral por AGI](https://ucema.edu.ar/evento/desplazamiento-laboral-por-agi) at UCEMA. The paper compares AI exposure in economies with different mixes of cognitive, physical and hybrid work.
 - I [compared two versions of Google DeepMind’s *From AGI to ASI*](./research/deepmind-from-agi-to-asi-2606-12683v3-brief.md) and proposed four tests for 2027 to 2029.
 - I speak native Spanish and advanced English (Cambridge C1 Advanced, 2019).
+
+</details>
