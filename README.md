@@ -11,7 +11,7 @@ I’m based in Córdoba, Argentina, and relocating to the United States for full
 | Try it in your browser | What I found |
 |---|---|
 | [Swap a signal](https://mateocaff.com/#experiment) | The model could read both the gate and the lamp. Only the gate changed its decision. |
-| [Compare Lean proofs](https://mateocaff.com/notes/results.html) | With up to four attempts, two loops solved 51 of 244 problems and four loops solved 47. The deeper run gained two problems and lost six. |
+| [Compare Lean proofs](https://mateocaff.com/notes/four-loops.html) | Four loops led on the first try, 37 to 36. With up to four attempts, two loops won 51 to 47. [Reproduce the comparison](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/FOUR_LOOPS.md). |
 | [Test an agent’s code](https://mateocaff.com/notes/weak-test.html) | Two simulated policies passed 102 of 180 trials each. Only 16 and 57 passed the stricter checks. |
 
 [![In a five-tile model, the gate swap changed 9,600 of 9,600 movement predictions. The lamp swap changed none. Open the interactive experiment.](./research/gate.svg)](https://mateocaff.com/#experiment)
