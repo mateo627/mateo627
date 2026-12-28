@@ -1,27 +1,33 @@
 # Mateo Cafferata Pardina
 
-I build AI and backend systems in Python, TypeScript and PostgreSQL. My research focuses on how to tell whether a model used the right information and whether a verifier caught the wrong answer.
+I build AI and backend systems in Python, TypeScript and PostgreSQL. I trained a Lean 4 prover on one NVIDIA B200 and built tools to check which gains held up.
 
-I’m based in Córdoba, Argentina, and relocating to the United States for full-time engineering roles starting January 19, 2027. I hold US and EU citizenship and can work in the US without sponsorship.
+I’m moving from Córdoba, Argentina, to the US and available for full-time roles from January 19, 2027. I’m a US and EU citizen and can work in the US without sponsorship.
 
 [Portfolio](https://mateocaff.com/) &nbsp; / &nbsp; [CV (PDF)](https://mateocaff.com/Mateo-Cafferata-CV-en.pdf) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/mateo-cafferata) &nbsp; / &nbsp; [Email](mailto:mateocafferata4@gmail.com)
 
-## Try my work
+## [Did the model improve?](https://mateocaff.com/notes/sampler.html)
 
-| Browser demo | What changes |
-|---|---|
-| [Count two page views](https://mateocaff.com/notes/counter.html) | Both transactions commit. Moving the lock to the read changes the final count from 1 to 2. |
-| [Compare Lean proofs](https://mateocaff.com/notes/four-loops.html) | Four loops led 37 to 36 on the first try. With up to four attempts, two loops led 51 to 47. [Reproduce it](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/FOUR_LOOPS.md). |
-| [Swap a model signal](https://mateocaff.com/#experiment) | The model could read the gate and the lamp. Only the gate changed its decision. |
-| [Test an agent’s code](https://mateocaff.com/notes/weak-test.html) | Two policies each passed 102 of 180 simulated trials. Stricter checks accepted 16 and 57. |
-| [Retry a payment](https://mateocaff.com/notes/checkout.html) | With duplicate protection both policies recovered in 120/120 simulations. Without it, retries recovered in 31/120 and checking first in 120/120. |
+[![The same frozen model solved four problems in one run and seven in another. Two problems overlapped. Inspect all nine Lean problems.](./research/sampler.svg)](https://mateocaff.com/notes/sampler.html)
 
-[![In a five-tile model, the gate swap changed 9,600 of 9,600 movement predictions. The lamp swap changed none. Open the interactive experiment.](./research/gate.svg)](https://mateocaff.com/#experiment)
+The same frozen model solved 4 of 327 problems in one run and 7 in another. Only two wins carried over. I found differences in sampling, batch size and seeding. Both evaluation paths now use a shared sampler.
+
+[Try it](https://mateocaff.com/notes/sampler.html) &nbsp; / &nbsp; [Check the counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/SAMPLER_AUDIT.md) &nbsp; / &nbsp; [See the tests](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/f02_recurrent/tests/test_sampling_parity.py)
+
+## More demos
+
+- [Compare Lean proofs](https://mateocaff.com/notes/four-loops.html). Four loops led 37 to 36 on the first try. With up to four attempts, two loops led 51 to 47. [Reproduce it](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/FOUR_LOOPS.md).
+- [Swap a model signal](https://mateocaff.com/#experiment). The model could read both the gate and the lamp. Only the gate changed its decision.
+- [Test an agent’s code](https://mateocaff.com/notes/weak-test.html). Two policies each passed 102 of 180 simulations. Stricter checks accepted 16 and 57.
+- [Count two page views](https://mateocaff.com/notes/counter.html). Both transactions commit. Moving the lock to the read changes the count from 1 to 2.
+- [Retry a payment](https://mateocaff.com/notes/checkout.html). Without duplicate protection, retries recovered in 31 of 120 simulations. Checking first worked in all 120.
 
 <details>
 <summary>Research findings and limitations from the gate, Lean 4 and early stopping experiments</summary>
 
 ## What can a model read, and what does it use?
+
+[![In a five-tile model, the gate swap changed 9,600 of 9,600 movement predictions. The lamp swap changed none. Open the interactive experiment.](./research/gate.svg)](https://mateocaff.com/#experiment)
 
 In this five-tile world, a gate controls movement. The lamp has no effect. I could recover both signals with a linear probe in all 15 small RECUR models. Swapping each signal inside a frozen model showed which one controlled the prediction.
 
@@ -39,7 +45,7 @@ I trained [F01, a Qwen2.5-1.5B prover](https://github.com/mateo627/ai-research-p
 | Second iteration | 32 | 42 |
 | Third iteration | 35 | 45 |
 
-Across training, the four-attempt count rose from **2 to 45**. Of the 45, 40 were `mathd_*` problems and none were Olympiad problems. Seven of the nine new first-attempt wins from the third iteration had already appeared among the first iteration’s sampled solutions.
+Across training, the four-attempt count rose from **2 to 45**. Of the 45, 40 were `mathd_*` problems and none were Olympiad problems. The [first-try comparison](https://mateocaff.com/notes/results.html#from=ei1&to=ei3&scope=changed&mode=greedy) shows nine gains and one loss between the first and third iterations. Seven gains had already appeared in the first round’s samples.
 
 I also found a `by_elab` verifier escape in an experimental checker, 334.58× oversampling and a BF16 cross-entropy summation deadband. I withheld the recurrent improvement claim because the sampling settings differed and the comparison was inconclusive (`p = 0.1094`).
 
@@ -55,10 +61,10 @@ Lean checked 3,744 generated proofs for RJ-03B/C, two per statement. The task wa
 
 ## Open-source work
 
-[Search all 30 projects](https://mateocaff.com/#open-source)
+[Research](https://mateocaff.com/#projects=research) &nbsp; / &nbsp; [Security](https://mateocaff.com/#projects=security) &nbsp; / &nbsp; [Databases](https://mateocaff.com/#projects=postgres) &nbsp; / &nbsp; [Infrastructure](https://mateocaff.com/#projects=infra) &nbsp; / &nbsp; [Tools](https://mateocaff.com/#projects=tooling) &nbsp; / &nbsp; [All 30 projects](https://mateocaff.com/#projects=all&show=all)
 
-- [pg-lockstep](https://github.com/mateo627/pg-lockstep) — [Step through a lost update](https://mateocaff.com/notes/counter.html) or [try both schedules in PostgreSQL](https://github.com/mateo627/pg-lockstep/blob/main/docs/counter.md).
 - [ai-research-pretraining-datasets](https://github.com/mateo627/ai-research-pretraining-datasets) — Single-B200 Lean 4 training pipeline, audit report and 15-model RECUR causal-swap records.
+- [pg-lockstep](https://github.com/mateo627/pg-lockstep) — [Step through a lost update](https://mateocaff.com/notes/counter.html) or [try both schedules in PostgreSQL](https://github.com/mateo627/pg-lockstep/blob/main/docs/counter.md).
 - [coding-agent-reliability-bench](https://github.com/mateo627/coding-agent-reliability-bench) — Measures which bugs survive a passing test suite.
 - [agent-failure-recovery-bench](https://github.com/mateo627/agent-failure-recovery-bench) — Replays payment faults and tracks duplicate charges and recovery costs.
 - [deterministic-mcp-guardrails](https://github.com/mateo627/deterministic-mcp-guardrails) — Outside-context SQL/JS checks, quiet-hours enforcement and HMAC-SHA256 approvals.

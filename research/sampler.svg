@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="270" viewBox="0 0 1100 270" role="img" aria-labelledby="title description">
+<title id="title">Four and seven solves on the same 327 Lean problems</title>
+<desc id="description">Each column represents one problem. The first two were unique to run A. The next two were solved by both. Only B solved the last five. Neither run solved the remaining 318.</desc>
+<rect width="1100" height="270" fill="#f3f7ff" rx="24"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-weight="600" fill="#10244b" font-size="32">
+<text x="197" y="50" fill="#445778">A only</text>
+<text x="373" y="50" fill="#445778">Both</text>
+<text x="681" y="50" fill="#445778">B only</text>
+<text x="65" y="130" font-size="39">A</text>
+<text x="995" y="130" font-size="40">4<tspan fill="#445778" font-size="31"> / 327</tspan></text>
+<text x="65" y="215" font-size="39">B</text>
+<text x="995" y="215" font-size="40">7<tspan fill="#445778" font-size="31"> / 327</tspan></text>
+</g>
+<g transform="translate(153)"><rect x="-38" y="78" width="76" height="163" rx="17" fill="#c3d4f3"/><rect x="-38" y="73" width="76" height="162" rx="17" fill="#dfe9fc"/>
+<g transform="translate(0 115)"><circle r="25" fill="#bcf0e2"/><path d="M-11 0l8 8 14-16" stroke="#076b58" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+<path d="M-9 194h18" stroke="#59739f" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="translate(241)"><rect x="-38" y="78" width="76" height="163" rx="17" fill="#c3d4f3"/><rect x="-38" y="73" width="76" height="162" rx="17" fill="#dfe9fc"/>
+<g transform="translate(0 115)"><circle r="25" fill="#bcf0e2"/><path d="M-11 0l8 8 14-16" stroke="#076b58" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+<path d="M-9 194h18" stroke="#59739f" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g transform="translate(329)"><rect x="-38" y="78" width="76" height="163" rx="17" fill="#163596"/><rect x="-38" y="73" width="76" height="162" rx="17" fill="#214ce2"/>
+<g transform="translate(0 115)"><circle r="25" fill="#ffffff"/><path d="M-11 0l8 8 14-16" stroke="#214ce2" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+<g transform="translate(0 194)"><circle r="25" fill="#ffffff"/><path d="M-11 0l8 8 14-16" stroke="#214ce2" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+</g>
+<g transform="translate(417)"><rect x="-38" y="78" width="76" height="163" rx="17" fill="#163596"/><rect x="-38" y="73" width="76" height="162" rx="17" fill="#214ce2"/>
+<g transform="translate(0 115)"><circle r="25" fill="#ffffff"/><path d="M-11 0l8 8 14-16" stroke="#214ce2" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+<g transform="translate(0 194)"><circle r="25" fill="#ffffff"/><path d="M-11 0l8 8 14-16" stroke="#214ce2" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+</g>
+<g transform="translate(505)"><rect x="-38" y="78" width="76" height="163" rx="17" fill="#c3d4f3"/><rect x="-38" y="73" width="76" height="162" rx="17" fill="#dfe9fc"/>
+<path d="M-9 115h18" stroke="#59739f" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(0 194)"><circle r="25" fill="#bcf0e2"/><path d="M-11 0l8 8 14-16" stroke="#076b58" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+</g>
+<g transform="translate(593)"><rect x="-38" y="78" width="76" height="163" rx="17" fill="#c3d4f3"/><rect x="-38" y="73" width="76" height="162" rx="17" fill="#dfe9fc"/>
+<path d="M-9 115h18" stroke="#59739f" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(0 194)"><circle r="25" fill="#bcf0e2"/><path d="M-11 0l8 8 14-16" stroke="#076b58" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+</g>
+<g transform="translate(681)"><rect x="-38" y="78" width="76" height="163" rx="17" fill="#c3d4f3"/><rect x="-38" y="73" width="76" height="162" rx="17" fill="#dfe9fc"/>
+<path d="M-9 115h18" stroke="#59739f" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(0 194)"><circle r="25" fill="#bcf0e2"/><path d="M-11 0l8 8 14-16" stroke="#076b58" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+</g>
+<g transform="translate(769)"><rect x="-38" y="78" width="76" height="163" rx="17" fill="#c3d4f3"/><rect x="-38" y="73" width="76" height="162" rx="17" fill="#dfe9fc"/>
+<path d="M-9 115h18" stroke="#59739f" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(0 194)"><circle r="25" fill="#bcf0e2"/><path d="M-11 0l8 8 14-16" stroke="#076b58" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+</g>
+<g transform="translate(857)"><rect x="-38" y="78" width="76" height="163" rx="17" fill="#c3d4f3"/><rect x="-38" y="73" width="76" height="162" rx="17" fill="#dfe9fc"/>
+<path d="M-9 115h18" stroke="#59739f" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(0 194)"><circle r="25" fill="#bcf0e2"/><path d="M-11 0l8 8 14-16" stroke="#076b58" stroke-width="5" stroke-linecap="round" fill="none" stroke-linejoin="round"/></g>
+</g>
+</svg>
