@@ -1,6 +1,6 @@
 # Mateo Cafferata Pardina
 
-I train and evaluate language models and build backend systems in Python, TypeScript and PostgreSQL. My projects range from a Lean 4 prover trained on one NVIDIA B200 to a simulator that shows how a payment retry can charge someone twice.
+I train language models and build systems in Python, TypeScript and PostgreSQL. Here you can [compare proofs from my Lean 4 prover](https://mateocaff.com/notes/four-loops.html) or [try to recover a failed payment](https://mateocaff.com/notes/checkout.html) without charging the customer twice.
 
 I’m moving from Córdoba, Argentina, to the US and available for full-time roles from January 19, 2027. I’m a US and EU citizen and can work in the US without sponsorship.
 
@@ -8,22 +8,27 @@ I’m moving from Córdoba, Argentina, to the US and available for full-time rol
 
 ## Why I turned down a higher score
 
-I used 2,067 development questions to choose a scoring rule for EI3, my 1.5B-parameter model. On 12,428 evaluation questions, the winner got **19 more right** than the old rule. Each mark below represents one of the 2,665 answers that changed.
+I tested 1,891 ways to score answers from EI3, my 1.5B-parameter model. I chose one using 2,067 development questions. On 12,428 evaluation questions, it got **19 more right** than the previous rule. That small gain hid 2,665 changed answers.
 
-[![One mark per changed answer. The new rule corrected 840 mistakes, switched between wrong options 1,004 times and lost 821 correct answers.](./research/ei3.svg)](https://github.com/mateo627/ai-research-pretraining-datasets/tree/933d14ee71700ba007f946f68201470507b872a0/docs/ei3)
+[![One mark per changed answer. The new rule corrected 840 mistakes, switched between wrong options 1,004 times and lost 821 correct answers. Open the track tables.](./research/ei3.svg)](https://github.com/mateo627/ai-research-pretraining-datasets/blob/7fae1f157f730348d69db9e0773a818162552834/docs/ei3/TRACKS.md)
 
-The new rule lost 16 correct answers on one split and gained 35 on the other. I kept the simpler rule. It needed fewer calls to the model, and the split results gave me little reason to switch.
+The net change was −16 on one split and +35 on the other. I kept the simpler rule. It needed fewer calls to the model, and the split results gave me little reason to switch.
 
-[Read the study](https://github.com/mateo627/ai-research-pretraining-datasets/tree/933d14ee71700ba007f946f68201470507b872a0/docs/ei3) · [Open the offline explorer](https://github.com/mateo627/ai-research-pretraining-datasets/blob/933d14ee71700ba007f946f68201470507b872a0/docs/ei3/index.html) · [Inspect the 54 tracks](https://github.com/mateo627/ai-research-pretraining-datasets/blob/933d14ee71700ba007f946f68201470507b872a0/docs/ei3/choices.csv) · [Recompute the results](https://github.com/mateo627/ai-research-pretraining-datasets/blob/933d14ee71700ba007f946f68201470507b872a0/scripts/check_ei3.py)
+[Try the interactive plot](https://mateocaff.com/notes/ei3.html) · [Compare all 54 tracks](https://github.com/mateo627/ai-research-pretraining-datasets/blob/7fae1f157f730348d69db9e0773a818162552834/docs/ei3/TRACKS.md) · [Read the study](https://github.com/mateo627/ai-research-pretraining-datasets/tree/7fae1f157f730348d69db9e0773a818162552834/docs/ei3) · [Offline HTML file](https://github.com/mateo627/ai-research-pretraining-datasets/blob/7fae1f157f730348d69db9e0773a818162552834/docs/ei3/index.html) · [Paired counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/7fae1f157f730348d69db9e0773a818162552834/docs/ei3/choices.csv) · [Recompute the results](https://github.com/mateo627/ai-research-pretraining-datasets/blob/7fae1f157f730348d69db9e0773a818162552834/scripts/check_ei3.py)
 
 ## Experiments you can try
 
-- [Compare two samplers](https://mateocaff.com/notes/sampler.html). The same frozen prover solved four problems in one run and seven in another. Only two wins carried over. [Check the counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/SAMPLER_AUDIT.md) or [see the tests](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/f02_recurrent/tests/test_sampling_parity.py).
+### Models and proofs
+
+- [Compare two samplers](https://mateocaff.com/notes/sampler.html). The same prover solved four problems in one run and seven in another. Only two wins carried over. [Check the counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/SAMPLER_AUDIT.md) or [see the tests](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/f02_recurrent/tests/test_sampling_parity.py).
 - [Compare Lean proofs](https://mateocaff.com/notes/four-loops.html). Four loops led 37 to 36 on the first try. With up to four attempts, two loops led 51 to 47. [Reproduce it](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/FOUR_LOOPS.md).
 - [Swap a model signal](https://mateocaff.com/#experiment). The model could read both the gate and the lamp. Only the gate changed its decision.
-- [Test an agent’s code](https://mateocaff.com/notes/weak-test.html). Two policies each passed 102 of 180 simulations. Stricter checks accepted 16 and 57.
-- [Count two page views](https://mateocaff.com/notes/counter.html). Both transactions commit. Moving the lock to the read changes the count from 1 to 2.
-- [Retry a payment](https://mateocaff.com/notes/checkout.html). Without duplicate protection, retries recovered in 31 of 120 simulations. Checking first worked in all 120.
+
+### Systems under stress
+
+- [Retry a payment](https://mateocaff.com/notes/checkout.html). With duplicate protection off, checking first recovered all 120 simulations. Retrying from a checkpoint recovered 31. [Replay the faults in code](https://github.com/mateo627/agent-failure-recovery-bench).
+- [Count two page views](https://mateocaff.com/notes/counter.html). Both transactions commit, but only one view counts. Move the lock to the read or [try both schedules in PostgreSQL](https://github.com/mateo627/pg-lockstep/blob/main/docs/counter.md) with [pg-lockstep](https://github.com/mateo627/pg-lockstep).
+- [Test an agent’s code](https://mateocaff.com/notes/weak-test.html). Two policies each passed 102 of 180 simulations. Stricter checks accepted 16 and 57. [Run the benchmark](https://github.com/mateo627/coding-agent-reliability-bench).
 
 <details>
 <summary>Read the sampler, gate and Lean studies</summary>
@@ -42,7 +47,7 @@ In this five-tile world, a gate controls movement. The lamp has no effect. I cou
 
 The gate changed every decision. The lamp changed none. Random perturbations of the same size changed 21.5% on average. These synthetic trials reuse scenes and donors, so the 9,600 swaps per signal describe coverage.
 
-[Replay the prediction](https://mateocaff.com/#experiment) &nbsp; / &nbsp; [Inspect the interventions](https://mateocaff.com/notes/gate.html#play) &nbsp; / &nbsp; [Download the lab (ZIP)](https://github.com/mateo627/ai-research-pretraining-datasets/raw/refs/heads/main/research/recur/2026-12-14/packages/RECUR-Gate-Lab.zip)
+[Replay the prediction](https://mateocaff.com/#experiment) · [Inspect the interventions](https://mateocaff.com/notes/gate.html#play) · [Download the lab (ZIP)](https://github.com/mateo627/ai-research-pretraining-datasets/raw/refs/heads/main/research/recur/2026-12-14/packages/RECUR-Gate-Lab.zip)
 
 ### Did the Lean 4 prover learn new proofs?
 
@@ -58,13 +63,13 @@ Across training, the four-attempt count rose from **2 to 45**. Of the 45, 40 wer
 
 I also found a `by_elab` verifier escape in an experimental checker, 334.58× oversampling and a BF16 cross-entropy summation deadband. I withheld the recurrent improvement claim because the sampling settings differed and the comparison was inconclusive (`p = 0.1094`).
 
-[Check all nine runs offline](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/LEAN_EVALUATION.md) &nbsp; / &nbsp; [Download the evaluation](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0) &nbsp; / &nbsp; [Read the training and verification report](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/EXPERIMENTS_REPORT.md)
+[Check all nine runs offline](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/LEAN_EVALUATION.md) · [Download the evaluation](https://github.com/mateo627/ai-research-pretraining-datasets/releases/tag/lean-eval-v1.0.0) · [Read the training and verification report](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/EXPERIMENTS_REPORT.md)
 
 ### When should a prover stop?
 
 Lean checked 3,744 generated proofs for RJ-03B/C, two per statement. The task was to pick the shorter proof. On a 384-case synthetic panel, the recurrent model picked it 144 times after exactly 16 steps and 384 times with early stopping. A fixed rule and a value-only model also scored 384. That leaves the contribution of latent prediction unresolved.
 
-[Explore the earlier loop audit](https://mateocaff.com/notes/loops.html) &nbsp; / &nbsp; [Run RJ-03B and RJ-03C](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/recur/rj03bc/README.md) &nbsp; / &nbsp; [Compare the controls](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur/2026-12-14/records/RJ03BC-REPORT.md#L8-L28)
+[Explore the earlier loop audit](https://mateocaff.com/notes/loops.html) · [Run RJ-03B and RJ-03C](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/recur/rj03bc/README.md) · [Compare the controls](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/research/recur/2026-12-14/records/RJ03BC-REPORT.md#L8-L28)
 
 </details>
 
@@ -72,45 +77,59 @@ Lean checked 3,744 generated proofs for RJ-03B/C, two per statement. The task wa
 
 - [Acme invoice review](https://github.com/mateo627/acme-invoice-review) reconciles duplicate invoices, checks inventory and records mock payments offline.
 - [OLED Engine](https://github.com/mateo627/OLED-Engine) lets Windows users dim idle regions independently across multiple monitors.
-
-[Research](https://mateocaff.com/#projects=research) &nbsp; / &nbsp; [Security](https://mateocaff.com/#projects=security) &nbsp; / &nbsp; [Databases](https://mateocaff.com/#projects=postgres) &nbsp; / &nbsp; [Infrastructure](https://mateocaff.com/#projects=infra) &nbsp; / &nbsp; [Tools](https://mateocaff.com/#projects=tooling) &nbsp; / &nbsp; [30 projects on my site](https://mateocaff.com/#projects=all&show=all)
-
-- [ai-research-pretraining-datasets](https://github.com/mateo627/ai-research-pretraining-datasets) — Lean 4 training, frozen-model comparisons and causal interventions in 15 small models.
-- [pg-lockstep](https://github.com/mateo627/pg-lockstep) — [Step through a lost update](https://mateocaff.com/notes/counter.html) or [try both schedules in PostgreSQL](https://github.com/mateo627/pg-lockstep/blob/main/docs/counter.md).
-- [coding-agent-reliability-bench](https://github.com/mateo627/coding-agent-reliability-bench) — Measures which bugs survive a passing test suite.
-- [agent-failure-recovery-bench](https://github.com/mateo627/agent-failure-recovery-bench) — Replays payment faults and tracks duplicate charges and recovery costs.
-- [deterministic-mcp-guardrails](https://github.com/mateo627/deterministic-mcp-guardrails) — Outside-context SQL/JS checks, quiet-hours enforcement and HMAC-SHA256 approvals.
-- [agent-taint-gate](https://github.com/mateo627/agent-taint-gate) — Monotonic taint tracking across tool boundaries to stop indirect prompt injection.
+- [My research lab](https://github.com/mateo627/ai-research-pretraining-datasets) includes Lean 4 training runs, causal interventions in 15 small models and the EI3 results.
 
 <details>
-<summary>Browse 24 more repositories</summary>
+<summary>Evaluation and reproducibility (5)</summary>
 
-- [anti-goodhart-eval-verifier](https://github.com/mateo627/anti-goodhart-eval-verifier) — Injects 27 defects into sample code to verify test suite sensitivity.
-- [ai-engineering-telemetry-study](https://github.com/mateo627/ai-engineering-telemetry-study) — Measures how rework shifts workflow conclusions across 300 synthetic tasks.
-- [differential-oracle-bench](https://github.com/mateo627/differential-oracle-bench) — Shrinks differential discrepancies into minimal counterexamples.
-- [cross-model-adversarial-review](https://github.com/mateo627/cross-model-adversarial-review) — Separates implementation and review across model families on pinned revisions.
-- [ssrf-pinned-fetch](https://github.com/mateo627/ssrf-pinned-fetch) — Pins each HTTP connection to a verified IP across redirects.
-- [agent-host-audit-kit](https://github.com/mateo627/agent-host-audit-kit) — Checks seven areas of agent host isolation and telemetry privacy.
-- [tripwire-ci-baseline](https://github.com/mateo627/tripwire-ci-baseline) — Scans GitHub Actions workflows for exposed secrets and build-tool changes.
-- [agent-harness-doctor](https://github.com/mateo627/agent-harness-doctor) — Validates and repairs agent configurations across OSes with rollback.
-- [gmail-mcp-safe-bridge](https://github.com/mateo627/gmail-mcp-safe-bridge) — Restricts 11 sensitive outbound Gmail MCP operations in safe mode.
-- [claude-model-fallback-hooks](https://github.com/mateo627/claude-model-fallback-hooks) — Detects silent model switches in large JSONL agent logs.
-- [node-mem-logger](https://github.com/mateo627/node-mem-logger) — Tracks Windows commit memory to diagnose off-heap growth in Node.js.
-- [scanl-ts](https://github.com/mateo627/scanl-ts) — Linear-pass PostgreSQL statement splitter preserving dollar-quoted strings and function bodies.
-- [pg-held-client-guard](https://github.com/mateo627/pg-held-client-guard) — Handles dropped PostgreSQL connections (verified across 1,000 simulated kills) without crashing Node.
-- [authz-under-lock](https://github.com/mateo627/authz-under-lock) — Rechecks permissions inside row-locked transactions to prevent stale authorization.
-- [pg-grant-lint](https://github.com/mateo627/pg-grant-lint) — Flags risky PostgreSQL grants and row-level security policies before migration.
-- [pg-history-replay](https://github.com/mateo627/pg-history-replay) — Replays migrations in order to reconstruct function configuration drift.
-- [mergetree-queue](https://github.com/mateo627/mergetree-queue) — Predicts Git merge conflicts without writing to the repository.
-- [oidcache](https://github.com/mateo627/oidcache) — Caches static analysis results by Git blob OID across commits.
-- [gitbatch](https://github.com/mateo627/gitbatch) — Reads Git objects through a persistent batch pipe.
-- [warmslot](https://github.com/mateo627/warmslot) — Leases verified test environments exclusively to parallel workers.
-- [seapack](https://github.com/mateo627/seapack) — Packages single-binary apps and verifies extracted files before launch.
-- [graphile-lifecycle](https://github.com/mateo627/graphile-lifecycle) — Coordinates worker shutdown and recovers interrupted jobs across 16 workers.
-- [sqs-safe-redrive](https://github.com/mateo627/sqs-safe-redrive) — Replays dead-letter queues with deadlines across 5,000 fault-injected messages.
-- [pdf-proof](https://github.com/mateo627/pdf-proof) — Verifies 12 publication invariants against deliberately altered PDFs.
+- [anti-goodhart-eval-verifier](https://github.com/mateo627/anti-goodhart-eval-verifier) injects 27 defects into sample code to verify test suite sensitivity.
+- [ai-engineering-telemetry-study](https://github.com/mateo627/ai-engineering-telemetry-study) measures how rework shifts workflow conclusions across 300 synthetic tasks.
+- [differential-oracle-bench](https://github.com/mateo627/differential-oracle-bench) shrinks differential discrepancies into minimal counterexamples.
+- [cross-model-adversarial-review](https://github.com/mateo627/cross-model-adversarial-review) separates implementation and review across model families on pinned revisions.
+- [pdf-proof](https://github.com/mateo627/pdf-proof) verifies 12 publication invariants against deliberately altered PDFs.
 
 </details>
+
+<details>
+<summary>Agent controls and security (8)</summary>
+
+- [deterministic-mcp-guardrails](https://github.com/mateo627/deterministic-mcp-guardrails) checks SQL and JavaScript outside the model, enforces quiet hours and verifies approvals with HMAC-SHA256.
+- [agent-taint-gate](https://github.com/mateo627/agent-taint-gate) tracks untrusted input across tool calls to block indirect prompt injection.
+- [ssrf-pinned-fetch](https://github.com/mateo627/ssrf-pinned-fetch) pins each HTTP connection to a verified IP across redirects.
+- [agent-host-audit-kit](https://github.com/mateo627/agent-host-audit-kit) checks seven areas of agent host isolation and telemetry privacy.
+- [tripwire-ci-baseline](https://github.com/mateo627/tripwire-ci-baseline) scans GitHub Actions workflows for exposed secrets and build-tool changes.
+- [agent-harness-doctor](https://github.com/mateo627/agent-harness-doctor) validates and repairs agent configurations across OSes with rollback.
+- [gmail-mcp-safe-bridge](https://github.com/mateo627/gmail-mcp-safe-bridge) restricts 11 sensitive outbound Gmail MCP operations in safe mode.
+- [claude-model-fallback-hooks](https://github.com/mateo627/claude-model-fallback-hooks) detects silent model switches in large JSONL agent logs.
+
+</details>
+
+<details>
+<summary>PostgreSQL and concurrent jobs (7)</summary>
+
+- [scanl-ts](https://github.com/mateo627/scanl-ts) splits PostgreSQL statements in one pass while preserving dollar-quoted strings and function bodies.
+- [pg-held-client-guard](https://github.com/mateo627/pg-held-client-guard) handles dropped PostgreSQL connections (verified across 1,000 simulated kills) without crashing Node.
+- [authz-under-lock](https://github.com/mateo627/authz-under-lock) rechecks permissions inside row-locked transactions to prevent stale authorization.
+- [pg-grant-lint](https://github.com/mateo627/pg-grant-lint) flags risky PostgreSQL grants and row-level security policies before migration.
+- [pg-history-replay](https://github.com/mateo627/pg-history-replay) replays migrations in order to reconstruct function configuration drift.
+- [graphile-lifecycle](https://github.com/mateo627/graphile-lifecycle) coordinates worker shutdown and recovers interrupted jobs across 16 workers.
+- [sqs-safe-redrive](https://github.com/mateo627/sqs-safe-redrive) replays dead-letter queues with deadlines across 5,000 fault-injected messages.
+
+</details>
+
+<details>
+<summary>Git, build tools and runtime diagnostics (6)</summary>
+
+- [node-mem-logger](https://github.com/mateo627/node-mem-logger) tracks Windows commit memory to diagnose off-heap growth in Node.js.
+- [mergetree-queue](https://github.com/mateo627/mergetree-queue) predicts Git merge conflicts without writing to the repository.
+- [oidcache](https://github.com/mateo627/oidcache) caches static analysis results by Git blob OID across commits.
+- [gitbatch](https://github.com/mateo627/gitbatch) reads Git objects through a persistent batch pipe.
+- [warmslot](https://github.com/mateo627/warmslot) leases verified test environments exclusively to parallel workers.
+- [seapack](https://github.com/mateo627/seapack) packages single-binary apps and verifies extracted files before launch.
+
+</details>
+
+[Research](https://mateocaff.com/#projects=research) · [Security](https://mateocaff.com/#projects=security) · [Databases](https://mateocaff.com/#projects=postgres) · [Infrastructure](https://mateocaff.com/#projects=infra) · [Tools](https://mateocaff.com/#projects=tooling) · [32 projects on my site](https://mateocaff.com/#projects=all&show=all)
 
 ## Experience
 
