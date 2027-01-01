@@ -10,18 +10,18 @@ I’m moving from Córdoba, Argentina, to the US and available for full-time rol
 
 I tested 1,891 ways to score answers from EI3, my 1.5B-parameter model. I chose one using 2,067 development questions. On 12,428 evaluation questions, it got **19 more right** than the previous rule. That small gain hid 2,665 changed answers.
 
-[![One mark per changed answer. The new rule corrected 840 mistakes, switched between wrong options 1,004 times and lost 821 correct answers. Open the track tables.](./research/ei3.svg)](https://github.com/mateo627/ai-research-pretraining-datasets/blob/bda2369f9c22b8d31354a3049913f8af84cf95e1/docs/ei3/TRACKS.md)
+[![One mark per changed answer. The new rule corrected 840 mistakes, switched between wrong options 1,004 times and lost 821 correct answers. Open the track tables.](./research/ei3.svg)](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/TRACKS.md)
 
 I kept the simpler rule. It needed fewer model calls and the net change went from −16 on one split to +35 on the other.
 
 Try [college physics](https://mateocaff.com/notes/ei3.html#pair=prior%3Aselected&split=all&track=mmlu_college_physics). Both rules scored 28 out of 68. Can you account for the 20 answers that changed?
 
-[Try the interactive plot](https://mateocaff.com/notes/ei3.html) · [Compare all 54 tracks](https://github.com/mateo627/ai-research-pretraining-datasets/blob/bda2369f9c22b8d31354a3049913f8af84cf95e1/docs/ei3/TRACKS.md) · [Read the study](https://github.com/mateo627/ai-research-pretraining-datasets/tree/bda2369f9c22b8d31354a3049913f8af84cf95e1/docs/ei3)
+[Try the interactive plot](https://mateocaff.com/notes/ei3.html) · [Compare all 54 tracks](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/TRACKS.md) · [Read the study](https://github.com/mateo627/ai-research-pretraining-datasets/tree/main/docs/ei3)
 
 <details>
 <summary>Download the data and check the result</summary>
 
-[Offline HTML file](https://github.com/mateo627/ai-research-pretraining-datasets/blob/bda2369f9c22b8d31354a3049913f8af84cf95e1/docs/ei3/index.html) · [Paired counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/bda2369f9c22b8d31354a3049913f8af84cf95e1/docs/ei3/choices.csv) · [Recompute the results](https://github.com/mateo627/ai-research-pretraining-datasets/blob/bda2369f9c22b8d31354a3049913f8af84cf95e1/scripts/check_ei3.py)
+[Offline HTML file](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/index.html) · [Paired counts](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/docs/ei3/choices.csv) · [Recompute the results](https://github.com/mateo627/ai-research-pretraining-datasets/blob/main/scripts/check_ei3.py)
 
 </details>
 
